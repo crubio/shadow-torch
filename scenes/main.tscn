@@ -11,22 +11,6 @@
 [ext_resource type="Script" uid="uid://bxm8ebtfgj0id" path="res://scripts/ambient_light.gd" id="8_tipki"]
 [ext_resource type="Script" uid="uid://ugp48j2g266v" path="res://scripts/ambient_background.gd" id="9_85g3d"]
 
-[sub_resource type="Animation" id="Animation_choun"]
-resource_name = "torch_flicker"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:self_modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Color(0.98, 0.82, 0.42, 0.806), Color(0.98, 0.82, 0.42, 0.771), Color(0.98, 0.82, 0.42, 0.142), Color(0.98, 0.82, 0.42, 1), Color(0.98, 0.82, 0.42, 0.743), Color(0.98, 0.82, 0.42, 1), Color(0.98, 0.82, 0.42, 0.262)]
-}
-
 [sub_resource type="Animation" id="Animation_ya4ey"]
 length = 0.001
 tracks/0/type = "value"
@@ -81,6 +65,22 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Color(0.29, 0.949, 0.937, 0.85), Color(0.29, 0.949, 0.937, 0.231), Color(0.29, 0.949, 0.937, 0.868), Color(0.29, 0.949, 0.937, 0.288), Color(0.29, 0.949, 0.937, 0.85)]
+}
+
+[sub_resource type="Animation" id="Animation_choun"]
+resource_name = "torch_flicker"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.98, 0.82, 0.42, 0.806), Color(0.98, 0.82, 0.42, 0.771), Color(0.98, 0.82, 0.42, 0.142), Color(0.98, 0.82, 0.42, 1), Color(0.98, 0.82, 0.42, 0.743), Color(0.98, 0.82, 0.42, 1), Color(0.98, 0.82, 0.42, 0.262)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_trceg"]
@@ -1951,9 +1951,9 @@ fill_to = Vector2(0.871795, 0.200855)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tipki"]
 shader = ExtResource("4_85g3d")
 shader_parameter/ambient_color = Vector3(0.73, 0.65, 0.74)
-shader_parameter/ambient_intensity = 0.1
-shader_parameter/flicker_speed = 5.0
-shader_parameter/flicker_amount = 1.0
+shader_parameter/ambient_intensity = 0.0
+shader_parameter/flicker_speed = 0.1
+shader_parameter/flicker_amount = 0.0
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -1967,9 +1967,11 @@ script = ExtResource("1_ig7tw")
 
 [node name="AmbientLight" type="CanvasLayer" parent="."]
 layer = 10
+visible = false
 script = ExtResource("8_tipki")
 
 [node name="ColorRect" type="ColorRect" parent="AmbientLight"]
+visible = false
 modulate = Color(0.627451, 1, 1, 0.0392157)
 self_modulate = Color(0.98, 0.82, 0.42, 0.1)
 show_behind_parent = true
@@ -2051,7 +2053,7 @@ text = "light torch"
 [node name="PartyLight" type="VBoxContainer" parent="MarginContainer/MainVBox"]
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 2
+size_flags_vertical = 6
 theme_override_constants/separation = 32
 alignment = 1
 

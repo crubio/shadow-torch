@@ -40,14 +40,14 @@ func _ready() -> void:
 	apply_button = $SettingsPanel/ColorRect/PanelContainer/CenterContainer/SettingsVBox/ButtonsHBox/ApplyButton
 	settings_button = $SettingsButton
 	
-	# Connect signals
-	light_torch_button.connect("pressed", Callable(self, "_on_light_torch_pressed"))
-	cast_light_spell_button.connect("pressed", Callable(self, "_on_cast_light_spell_pressed"))
-	replace_dialog.connect("confirmed", Callable(self, "_on_replace_light_confirmed"))
-	close_button.connect("pressed", Callable(self, "_on_close_settings"))
-	apply_button.connect("pressed", Callable(self, "_on_apply_settings"))
-	settings_button.connect("pressed", Callable(self, "_on_settings_pressed"))
-	units_option.connect("item_selected", Callable(self, "_on_units_changed"))
+	# Connect UI signals (using modern Godot 4 syntax)
+	light_torch_button.pressed.connect(_on_light_torch_pressed)
+	cast_light_spell_button.pressed.connect(_on_cast_light_spell_pressed)
+	replace_dialog.confirmed.connect(_on_replace_light_confirmed)
+	close_button.pressed.connect(_on_close_settings)
+	apply_button.pressed.connect(_on_apply_settings)
+	settings_button.pressed.connect(_on_settings_pressed)
+	units_option.item_selected.connect(_on_units_changed)
 	
 	# Connect to LightManager signals
 	LightManager.light_changed.connect(_on_light_changed)
