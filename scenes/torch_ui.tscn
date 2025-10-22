@@ -95,5 +95,5 @@ texture_filter = 1
 scale = Vector2(8, 8)
 sprite_frames = SubResource("SpriteFrames_co4vh")
 animation = &"start_burning"
-frame_progress = 0.673169
+frame_progress = 0.0763501
 speed_scale = 0.7

@@ -5,12 +5,13 @@ class_name Main
 var _pending_light_type: LightManager.LightType
 var TorchUIScene := preload("res://scenes/torch_ui.tscn")
 var LightSpellUIScene := preload("res://scenes/light_spell_ui.tscn")
+var TransitionController := preload("res://scenes/transition_controller.tscn")
 var _current_torch_ui: Node = null
 
 # UI References
-var main_background: ColorRect
 var party_light_container: VBoxContainer
 var settings_button: Button
+var title_label: Label
 var torch_tracker: Label
 var light_torch_button: Button
 var cast_light_spell_button: Button
@@ -25,12 +26,15 @@ var apply_button: Button
 
 func _ready() -> void:
 	print("Main scene ready")
+	
+	
 	# Main UI references
 	torch_tracker = $MarginContainer/MainVBox/TorchTracker
 	light_torch_button = $MarginContainer/MainVBox/HBoxContainer/LightTorchButton
 	cast_light_spell_button = $MarginContainer/MainVBox/HBoxContainer/CastLightSpellButton
 	party_light_container = $MarginContainer/MainVBox/PartyLight
 	replace_dialog = $ReplaceLightSourceDialog
+	title_label = $MarginContainer/MainVBox/TitleHeading
 
 	# Settings panel references
 	duration_spinbox = $SettingsPanel/ColorRect/PanelContainer/CenterContainer/SettingsVBox/DurationHBox/SpinBox
@@ -55,15 +59,25 @@ func _ready() -> void:
 	LightManager.light_extinguished.connect(_on_light_extinguished)
 	LightManager.light_timer_updated.connect(_on_light_timer_updated)
 
+	torch_tracker.text = "Choose a light source for the party."
+	print("Initial torch tracker text set.")
+	
+	# play a fade in, start animation. Or the animation should autoplay.
+	_setup_transition_controller()
+	
 	# Initialize settings panel
 	_setup_settings_panel()
-	
-	_update_party_display()
 
 func _process(delta: float) -> void:
 	# Let LightManager handle the timing and alerts
 	LightManager.update_light(delta)
-	
+
+# Transition Controller Functions
+func _setup_transition_controller() -> void:
+	var transition = TransitionController.instantiate()
+	add_child(transition)
+	transition.fade_in()
+
 # create an instance of the visual torch
 func _spawn_torch_ui() -> void:
 	print("spawn_torch_ui")
@@ -125,10 +139,10 @@ func _on_light_extinguished(message: String) -> void:
 	print("Light extinguished: " + message)
 	update_notifications(message)
 	_update_party_display()
-	_clear_torch_ui()
 
 func _update_party_display() -> void:
 	# Update the main status label
+	print("Updating party display")
 	if LightManager.party_light.active:
 		var time_string = TimeFormatter.format_time(LightManager.party_light.remaining_seconds, GameSettings.default_units)
 		torch_tracker.text = "Party has about " + time_string + " of " + LightManager.party_light.source_name.to_lower() + " left."

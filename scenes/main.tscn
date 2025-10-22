@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=4 uid="uid://7dgrnxitdesd"]
+[gd_scene load_steps=42 format=4 uid="uid://7dgrnxitdesd"]
 
 [ext_resource type="Script" uid="uid://bmsjn1a4d8bud" path="res://scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="Theme" uid="uid://be4k1mpa3c0x6" path="res://scenes/default_theme.tres" id="1_o6xl0"]
@@ -6,9 +6,11 @@
 [ext_resource type="AudioStream" uid="uid://6ooyd4eyxf2y" path="res://alert.wav" id="2_sugp2"]
 [ext_resource type="Shader" uid="uid://bvm3drji251gn" path="res://shaders/main.gdshader" id="4_85g3d"]
 [ext_resource type="Script" uid="uid://dynsrmf1qopma" path="res://scripts/torch_tracker.gd" id="4_choun"]
+[ext_resource type="Script" uid="uid://b7v4q7vckg2xj" path="res://scripts/settings_panel.gd" id="7_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://r6fivvm8sywk" path="res://assets/dungeon-wall.png" id="7_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://jrcjqr6707ba" path="res://autoloads/dungeon-wall.png" id="7_tipki"]
 [ext_resource type="Script" uid="uid://bxm8ebtfgj0id" path="res://scripts/ambient_light.gd" id="8_tipki"]
+[ext_resource type="Texture2D" uid="uid://u7338deyjupe" path="res://assets/torches.png" id="8_ya4ey"]
 [ext_resource type="Script" uid="uid://ugp48j2g266v" path="res://scripts/ambient_background.gd" id="9_85g3d"]
 
 [sub_resource type="Animation" id="Animation_ya4ey"]
@@ -1948,6 +1950,70 @@ fill = 1
 fill_from = Vector2(0.504274, 0.549145)
 fill_to = Vector2(0.871795, 0.200855)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_eb6dy"]
+atlas = ExtResource("8_ya4ey")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trceg"]
+atlas = ExtResource("8_ya4ey")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8y0u"]
+atlas = ExtResource("8_ya4ey")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkv2x"]
+atlas = ExtResource("8_ya4ey")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbj1t"]
+atlas = ExtResource("8_ya4ey")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_muem4"]
+atlas = ExtResource("8_ya4ey")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
+atlas = ExtResource("8_ya4ey")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ld40"]
+atlas = ExtResource("8_ya4ey")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gqmmt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eb6dy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trceg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8y0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkv2x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbj1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_muem4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp3eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ld40")
+}],
+"loop": true,
+"name": &"burn",
+"speed": 5.0
+}]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tipki"]
 shader = ExtResource("4_85g3d")
 shader_parameter/ambient_color = Vector3(0.73, 0.65, 0.74)
@@ -2024,12 +2090,19 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="TorchTracker" type="Label" parent="MarginContainer/MainVBox"]
+[node name="TitleHeading" type="Label" parent="MarginContainer/MainVBox"]
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "Torch Timer"
+horizontal_alignment = 1
+
+[node name="TorchTracker" type="Label" parent="MarginContainer/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 script = ExtResource("4_choun")
 
@@ -2086,7 +2159,8 @@ grow_horizontal = 0
 scale = Vector2(0.5, 0.5)
 icon = ExtResource("2_0wfyh")
 flat = true
-icon_alignment = 2
+icon_alignment = 1
+expand_icon = true
 
 [node name="SettingsPanel" type="Control" parent="."]
 visible = false
@@ -2098,6 +2172,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("7_eb6dy")
 
 [node name="ColorRect" type="ColorRect" parent="SettingsPanel"]
 layout_mode = 1
@@ -2232,6 +2307,26 @@ texture = SubResource("GradientTexture2D_ya4ey")
 position = Vector2(515, 117)
 scale = Vector2(1.6875, 1.42969)
 texture = SubResource("GradientTexture2D_ya4ey")
+
+[node name="TorchLeft" type="AnimatedSprite2D" parent="SettingsPanel"]
+texture_filter = 1
+position = Vector2(167, 50)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_gqmmt")
+animation = &"burn"
+frame = 7
+frame_progress = 1.0
+speed_scale = 1.8
+
+[node name="TorchRight" type="AnimatedSprite2D" parent="SettingsPanel"]
+texture_filter = 1
+position = Vector2(521, 52)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_gqmmt")
+animation = &"burn"
+frame = 7
+frame_progress = 1.0
+speed_scale = 1.8
 
 [node name="ReplaceLightSourceDialog" type="ConfirmationDialog" parent="."]
 title = "Replace Light Source"
