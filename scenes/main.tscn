@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bmsjn1a4d8bud" path="res://scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="Theme" uid="uid://be4k1mpa3c0x6" path="res://scenes/default_theme.tres" id="1_o6xl0"]
-[ext_resource type="Texture2D" uid="uid://drr1alll481c4" path="res://icon.svg" id="2_0wfyh"]
 [ext_resource type="AudioStream" uid="uid://6ooyd4eyxf2y" path="res://alert.wav" id="2_sugp2"]
 [ext_resource type="Shader" uid="uid://bvm3drji251gn" path="res://shaders/main.gdshader" id="4_85g3d"]
 [ext_resource type="Script" uid="uid://dynsrmf1qopma" path="res://scripts/torch_tracker.gd" id="4_choun"]
+[ext_resource type="Texture2D" uid="uid://bj27c5k8i4u8a" path="res://assets/icon_gear.png" id="6_eb6dy"]
 [ext_resource type="Script" uid="uid://b7v4q7vckg2xj" path="res://scripts/settings_panel.gd" id="7_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://r6fivvm8sywk" path="res://assets/dungeon-wall.png" id="7_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://jrcjqr6707ba" path="res://autoloads/dungeon-wall.png" id="7_tipki"]
@@ -2017,7 +2017,7 @@ animations = [{
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tipki"]
 shader = ExtResource("4_85g3d")
 shader_parameter/ambient_color = Vector3(0.73, 0.65, 0.74)
-shader_parameter/ambient_intensity = 0.0
+shader_parameter/ambient_intensity = 0.2
 shader_parameter/flicker_speed = 0.1
 shader_parameter/flicker_amount = 0.0
 
@@ -2146,25 +2146,27 @@ scale = Vector2(9.98438, 5.67969)
 texture = SubResource("GradientTexture2D_o6xl0")
 
 [node name="SettingsButton" type="Button" parent="."]
+self_modulate = Color(1, 0.270588, 0, 1)
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -76.0
-offset_top = 9.0
-offset_right = 60.0
-offset_bottom = 145.0
+offset_left = -52.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 104.0
 grow_horizontal = 0
 scale = Vector2(0.5, 0.5)
-icon = ExtResource("2_0wfyh")
+theme_override_colors/icon_hover_color = Color(0.557, 0.255, 0, 0.7)
+theme_override_colors/icon_pressed_color = Color(0.557, 0.255, 0, 0.9)
+icon = ExtResource("6_eb6dy")
 flat = true
 icon_alignment = 1
 expand_icon = true
 
 [node name="SettingsPanel" type="Control" parent="."]
-visible = false
-z_index = 10
+z_index = 1
 z_as_relative = false
 layout_mode = 1
 anchors_preset = 15
@@ -2185,7 +2187,7 @@ color = Color(0.364706, 0.27451, 0.372549, 1)
 
 [node name="PanelContainer" type="PanelContainer" parent="SettingsPanel/ColorRect"]
 self_modulate = Color(0.945098, 0.917647, 0.886275, 1)
-z_index = 2
+z_index = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -2337,9 +2339,8 @@ ok_button_text = "Replace Light Source"
 z_index = -1
 material = SubResource("ShaderMaterial_tipki")
 clip_contents = true
-layout_mode = 1
-offset_left = -1.0
-offset_right = 775.0
+layout_mode = 0
+offset_right = 776.0
 offset_bottom = 437.0
 scale = Vector2(0.84, 0.84)
 mouse_filter = 2

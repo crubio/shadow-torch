@@ -1,16 +1,16 @@
 [gd_scene load_steps=8 format=3 uid="uid://ec56okchaq2a"]
 
 [ext_resource type="Script" uid="uid://fp2vn2dxqgt3" path="res://scripts/light_spell_ui.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://drr1alll481c4" path="res://icon.svg" id="1_ugojk"]
+[ext_resource type="Texture2D" uid="uid://co0u6hhi246bo" path="res://assets/skull.png" id="2_do18u"]
 
 [sub_resource type="Gradient" id="Gradient_w1wtr"]
-colors = PackedColorArray(0.982007, 0.851529, 0.425956, 1, 0, 0, 0, 1)
+colors = PackedColorArray(0.893939, 0.833492, 0.944645, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_rd38p"]
 gradient = SubResource("Gradient_w1wtr")
 fill = 1
-fill_from = Vector2(0.49359, 0.536325)
-fill_to = Vector2(0.769231, 0.316239)
+fill_from = Vector2(0.467949, 0.485043)
+fill_to = Vector2(0.82265, 0.17094)
 
 [sub_resource type="Animation" id="Animation_s0qk8"]
 length = 0.001
@@ -53,14 +53,16 @@ _data = {
 [node name="LightSpellUI" type="Node2D"]
 script = ExtResource("1_script")
 
-[node name="Icon" type="Sprite2D" parent="."]
-texture = ExtResource("1_ugojk")
-
 [node name="PointLight2D" type="PointLight2D" parent="."]
-position = Vector2(-1, -6)
-scale = Vector2(2.75, 3.0625)
+position = Vector2(3.99999, 4)
+scale = Vector2(0.929688, 0.8125)
 energy = 0.8
 texture = SubResource("GradientTexture2D_rd38p")
+texture_scale = 7.0
+
+[node name="Icon" type="Sprite2D" parent="."]
+scale = Vector2(5, 5)
+texture = ExtResource("2_do18u")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

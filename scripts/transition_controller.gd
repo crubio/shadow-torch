@@ -10,8 +10,18 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 	
-func fade_in():
+func fade_in() -> void:
 	animation.play("fade_in")
 	
-func fade_out(): 
+func fade_out() -> void:
 	animation.play("fade_out")
+
+func fade_in_and_wait() -> void:
+	"""Fade in and wait for animation to complete"""
+	animation.play("fade_in")
+	await animation.animation_finished
+
+func fade_out_and_wait() -> void:
+	"""Fade out and wait for animation to complete"""
+	animation.play("fade_out")
+	await animation.animation_finished
