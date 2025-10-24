@@ -2,9 +2,9 @@ shader_type canvas_item;
 
 // Ambient light uniforms
 uniform vec3 ambient_color = vec3(1.0, 0.7, 0.3);
-uniform float ambient_intensity : hint_range(0.0, 4.0) = 1;
+uniform float ambient_intensity : hint_range(0.0, 6.0) = 1;
 uniform float flicker_speed : hint_range(0.1, 10.0) = 2.0;
-uniform float flicker_amount : hint_range(0.0, 10.0) = 0.3;
+uniform float flicker_amount : hint_range(0.0, 10.0) = 3.0;
 
 // Noise function for organic flicker
 float hash(float n) {

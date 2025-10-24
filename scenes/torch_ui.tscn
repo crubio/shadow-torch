@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://clkykb7u8jjbk" path="res://assets/burning_start_1.png" id="2_5q5g0"]
 
 [sub_resource type="Gradient" id="Gradient_w1wtr"]
-colors = PackedColorArray(0.964706, 0.968627, 0.627451, 1, 0, 0, 0, 1)
+colors = PackedColorArray(0.992157, 1, 0.431373, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_5q5g0"]
 gradient = SubResource("Gradient_w1wtr")
@@ -69,6 +69,8 @@ script = ExtResource("1_5q5g0")
 z_as_relative = false
 position = Vector2(1.19209e-07, 93)
 scale = Vector2(0.861607, 0.788435)
+color = Color(1, 0.686275, 0.223529, 1)
+energy = 2.5
 texture = SubResource("GradientTexture2D_5q5g0")
 texture_scale = 7.0
 

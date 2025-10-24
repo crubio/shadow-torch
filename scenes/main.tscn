@@ -8,10 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://bj27c5k8i4u8a" path="res://assets/icon_gear.png" id="6_eb6dy"]
 [ext_resource type="Script" uid="uid://b7v4q7vckg2xj" path="res://scripts/settings_panel.gd" id="7_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://r6fivvm8sywk" path="res://assets/dungeon-wall.png" id="7_o6xl0"]
-[ext_resource type="Texture2D" uid="uid://jrcjqr6707ba" path="res://autoloads/dungeon-wall.png" id="7_tipki"]
 [ext_resource type="Script" uid="uid://bxm8ebtfgj0id" path="res://scripts/ambient_light.gd" id="8_tipki"]
 [ext_resource type="Texture2D" uid="uid://u7338deyjupe" path="res://assets/torches.png" id="8_ya4ey"]
 [ext_resource type="Script" uid="uid://ugp48j2g266v" path="res://scripts/ambient_background.gd" id="9_85g3d"]
+[ext_resource type="Texture2D" uid="uid://c2yiurmbiuol" path="res://assets/walls.png" id="11_eb6dy"]
 
 [sub_resource type="Animation" id="Animation_ya4ey"]
 length = 0.001
@@ -2338,6 +2338,7 @@ ok_button_text = "Replace Light Source"
 
 [node name="AmbientBackground" type="TextureRect" parent="."]
 z_index = -1
+z_as_relative = false
 material = SubResource("ShaderMaterial_tipki")
 clip_contents = true
 layout_mode = 0
@@ -2346,7 +2347,16 @@ offset_bottom = 437.0
 scale = Vector2(0.84, 0.84)
 mouse_filter = 2
 theme = ExtResource("1_o6xl0")
-texture = ExtResource("7_tipki")
+texture = ExtResource("11_eb6dy")
 expand_mode = 2
-stretch_mode = 1
 script = ExtResource("9_85g3d")
+
+[node name="ColorRect" type="ColorRect" parent="AmbientBackground"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.042, 0, 0.102, 0.656)
